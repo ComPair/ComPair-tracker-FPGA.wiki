@@ -5,7 +5,7 @@ These are some rough notes on how to compile and boot (peta)linux from an SD car
 ## Install petalinux
 These notes are based on installing and running petalinux 2018.3. Installing simply consists of downloading the petalinux-v2018.3-final-installer.run file from xilinx, and executing that file. This unpacked files and directories to the location the installer was run for me, although there may have been a choice to install to a specific location. Petalinux does not seem to require Vivado or any other Xilinx tools, although Vivado outputs are required to build.
 
-## Fix directory structure (ubuntu 18.04)
+## Fix directory structure hack (ubuntu 18.04)
 This could be only a linux or ubuntu thing, but after installing, petalinux-config did not work, and the complaint was related to not finding bitbake. If you experience this error, it may be fixed with the following hack: if petalinux was installed to `PETALINUX_ROOT`, then:
 ```
 $ ln -s $PETALINUX_ROOT/components/yocto/source $PETALINUX_ROOT/components/yocto/source/arm`
@@ -13,14 +13,54 @@ $ ln -s $PETALINUX_ROOT/components/yocto/source $PETALINUX_ROOT/components/yocto
 
 ## Create petalinux project
 From within the petalinux install directory, run `source settings.sh`. Then
-`petalinux-create --type project --template zynq --name <PROJECT-NAME>`
+```
+petalinux-create --type project --template zynq --name <PROJECT-NAME>
+```
 
 ## Configure petalinux
-### Hardware
-After exporting hardware from vivado, zynq.sdk/ will be created somewhere under the work directory. Now configure petalinux to use that hardware:
+After exporting hardware from vivado, zynq.sdk/ will be created somewhere under the vivado project work directory. Now, from within the new petalinux project directory, configure petalinux to use that hardware:
 ```
 petalinux-config --get-hw-description=<PATH-TO-zynq.sdk-DIRECTORY>
 ```
+This will bring up some menus.
 
-### 
+### Ensure uart0 is being used for the console stdin/out:
+In the menu, got to Subsystem Hardware Settings -> Serial Settings, and make sure ps7_uart0 is set for primary stdin/stdout
+
+### Setup rootfs to use SD card
+The default setting has the filesystem in ram, so nothing is persistent. To use a filesystem on disk, from the root menu:
+Image Packaging Configuration -> Root filesystem type. Select "SD card".
+The device node of SD device should be /dev/mmcblk0p2
+
+### Select software to build and include
+You can select different packages to build and include with linux. For example, look in
+Filesystem Packages -> misc to find packagegroup-core-buildessential (to install gcc and friends). If you select too many things it will take a long time to build petalinux
+
+## Build petalinux
+From the project directory, run `petalinux-build`.
+
+## Create BOOT.bin
+After building, images/linux directory should be created and populated. From the petalinux project root, run:
+`petalinux-package --boot --fsbl images/linux/zynq_fsbl.elf --fpga images/linux/system.bit --u-boot --force
+This should create images/linux/BOOT.BIN
+
+## Prepare SD card
+Follow the directions here to partition the SD card:
+[[ https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841655/Prepare+Boot+Medium ]]
+This will create a boot partition, and a second, ext4 partition for the rootfs.
+
+Now, insert the SD card into your computer and mount the boot partition. Copy images/linux/BOOT.BIN and /images/linux/image.ub to the boot partition.
+
+Then, determine the device file for the second partition (MAKE SURE THAT YOU PICK THE CORRECT ONE AND DON'T ACCIDENTALLY WRITE OVER YOUR COMPUTER'S HARDDRIVE!!!). In my example command below, the device file is /dev/sde2, but yours will be different! Run a command like:
+dd if=images/linux/rootfs.ext4 of=/dev/sde2
+
+## Check carrier board DIP switches
+To boot from SD, the TE0703-05's DIP switch #4 must be flipped to ON. On checking my current board configuration, all 4 switches are actually on.
+
+## Try it out!
+Stick in the SD card and power it on! You should plug in the USB cable and try and get a console. The default BAUD rate is 115200, so this is one way to log on, if ttyUSB3 is what shows up when you plug in the usb cable:
+`screen /dev/ttyUSB3 115200`
+
+
+
 
