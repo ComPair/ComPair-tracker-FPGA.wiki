@@ -41,7 +41,9 @@ From the project directory, run `petalinux-build`.
 
 ## Create BOOT.bin
 After building, images/linux directory should be created and populated. From the petalinux project root, run:
-`petalinux-package --boot --fsbl images/linux/zynq_fsbl.elf --fpga images/linux/system.bit --u-boot --force
+```
+petalinux-package --boot --fsbl images/linux/zynq_fsbl.elf --fpga images/linux/system.bit --u-boot --force
+```
 This should create images/linux/BOOT.BIN
 
 ## Prepare SD card
