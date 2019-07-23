@@ -7,7 +7,9 @@ These notes are based on installing and running petalinux 2018.3. Installing sim
 
 ## Fix directory structure (ubuntu 18.04)
 This could be only a linux or ubuntu thing, but after installing, petalinux-config did not work, and the complaint was related to not finding bitbake. If you experience this error, it may be fixed with the following hack: if petalinux was installed to `PETALINUX_ROOT`, then:
-`$ ln -s $PETALINUX_ROOT/components/yocto/source $PETALINUX_ROOT/components/yocto/source/arm`
+```
+$ ln -s $PETALINUX_ROOT/components/yocto/source $PETALINUX_ROOT/components/yocto/source/arm`
+```
 
 ## Create petalinux project
 From within the petalinux install directory, run `source settings.sh`. Then
@@ -16,6 +18,9 @@ From within the petalinux install directory, run `source settings.sh`. Then
 ## Configure petalinux
 ### Hardware
 After exporting hardware from vivado, zynq.sdk/ will be created somewhere under the work directory. Now configure petalinux to use that hardware:
-`petalinux-config --get-hw-description=<PATH-TO-zynq.sdk-DIRECTORY>`
+```
+petalinux-config --get-hw-description=<PATH-TO-zynq.sdk-DIRECTORY>
+```
+
 ### 
 
