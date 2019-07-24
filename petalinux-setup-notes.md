@@ -39,7 +39,7 @@ Filesystem Packages -> misc to find packagegroup-core-buildessential (to install
 ## Build petalinux
 From the project directory, run `petalinux-build`.
 
-## Create BOOT.bin
+## Create BOOT.BIN
 After building, images/linux directory should be created and populated. From the petalinux project root, run:
 ```
 petalinux-package --boot --fsbl images/linux/zynq_fsbl.elf --fpga images/linux/system.bit --u-boot --force
