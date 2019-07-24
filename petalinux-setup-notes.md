@@ -34,7 +34,7 @@ The device node of SD device should be /dev/mmcblk0p2
 
 ### Select software to build and include
 You can select different packages to build and include with linux. For example, look in
-Filesystem Packages -> misc to find packagegroup-core-buildessential (to install gcc and friends). If you select too many things it will take a long time to build petalinux
+Filesystem Packages -> misc to find packagegroup-core-buildessential (to install gcc and friends). If you go nuts and select too many things it will take a long time to build petalinux
 
 ## Build petalinux
 From the project directory, run `petalinux-build`.
