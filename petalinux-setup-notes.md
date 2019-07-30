@@ -51,6 +51,7 @@ This should create images/linux/BOOT.BIN
 Follow the directions here to partition the SD card:
 [[ https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841655/Prepare+Boot+Medium ]]
 This will create a boot partition, and a second, ext4 partition for the rootfs.
+You only need to follow those instructions through executing the `mkfs.ext4 -L root /dev/sdX2` command.
 
 ### Copy files to boot partition
 Now, insert the SD card into your computer and mount the boot partition. Copy images/linux/BOOT.BIN and /images/linux/image.ub to the boot partition.
