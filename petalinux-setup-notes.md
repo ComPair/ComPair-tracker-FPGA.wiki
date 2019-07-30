@@ -47,14 +47,19 @@ petalinux-package --boot --fsbl images/linux/zynq_fsbl.elf --fpga images/linux/s
 This should create images/linux/BOOT.BIN
 
 ## Prepare SD card
+### Partition the SD card
 Follow the directions here to partition the SD card:
 [[ https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841655/Prepare+Boot+Medium ]]
 This will create a boot partition, and a second, ext4 partition for the rootfs.
 
+### Copy files to boot partition
 Now, insert the SD card into your computer and mount the boot partition. Copy images/linux/BOOT.BIN and /images/linux/image.ub to the boot partition.
 
-Then, determine the device file for the second partition (MAKE SURE THAT YOU PICK THE CORRECT ONE AND DON'T ACCIDENTALLY WRITE OVER YOUR COMPUTER'S HARDDRIVE!!!). In my example command below, the device file is /dev/sde2, but yours will be different! Run a command like:
+### Setup rootfs
+Determine the device file for the second partition (MAKE SURE THAT YOU PICK THE CORRECT ONE AND DON'T ACCIDENTALLY WRITE OVER YOUR COMPUTER'S HARDDRIVE!!!). In my example command below, the device file is /dev/sde2, but yours will be different! Run a command like:
 dd if=images/linux/rootfs.ext4 of=/dev/sde2
+
+The rootfs filesystem created by petalinux is too tiny (as built, I was at ~300M), and limits the available space. To use the entire SD card, after running the above `dd` command, run `gparted`. Click on the partition the rootfs is on, and there should be a warning indicator on that partition's label. Then, in the menu: partition -> check. Then write the changes. This should expand filesystem to use the entire card.
 
 ## Check carrier board DIP switches
 To boot from SD, the TE0703-05's DIP switch #4 must be flipped to ON. On checking my current board configuration, all 4 switches are actually on.
