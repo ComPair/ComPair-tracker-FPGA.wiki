@@ -58,7 +58,9 @@ Now, insert the SD card into your computer and mount the boot partition. Copy im
 
 ### Setup rootfs
 Determine the device file for the second partition (MAKE SURE THAT YOU PICK THE CORRECT ONE AND DON'T ACCIDENTALLY WRITE OVER YOUR COMPUTER'S HARDDRIVE!!!). In my example command below, the device file is /dev/sde2, but yours will be different! Run a command like:
+```
 dd if=images/linux/rootfs.ext4 of=/dev/sde2
+```
 
 The rootfs filesystem created by petalinux is too tiny (as built, I was at ~300M), and limits the available space. To use the entire SD card, after running the above `dd` command, run `gparted`. Click on the partition the rootfs is on, and there should be a warning indicator on that partition's label. Then, in the menu: partition -> check. Then write the changes. This should expand filesystem to use the entire card.
 
