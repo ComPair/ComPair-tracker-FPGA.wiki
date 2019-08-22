@@ -71,6 +71,6 @@ To boot from SD, the TE0703-05's DIP switch #4 must be flipped to ON. On checkin
 Stick in the SD card and power it on! You should plug in the USB cable and try and get a console. The default BAUD rate is 115200, so this is one way to log on, if ttyUSB3 is what shows up when you plug in the usb cable:
 `screen /dev/ttyUSB3 115200`
 
-
+There are no user accounts setup at this point, so login with root, which is setup with the default password root (I think... I'm remembering this from weeks ago) 
 
 
