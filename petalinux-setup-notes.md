@@ -36,6 +36,14 @@ The device node of SD device should be /dev/mmcblk0p2
 You can select different packages to build and include with linux. For example, look in
 Filesystem Packages -> misc to find packagegroup-core-buildessential (to install gcc and friends). If you go nuts and select too many things it will take a long time to build petalinux
 
+### Configure the kernel
+Run
+```
+petalinux-config -c kernel
+```
+And go to Device Drivers ---> SPI Support ---> and select:
+Cadence SPI controller, Xilinx SPI controller command module, Xilinx Zynq QSPI controller, and User mode SPI device driver support. User mode is necessary for SPI device files to get generated. Other ones I'm not sure about, but
+
 ## Build petalinux
 From the project directory, run `petalinux-build`.
 
