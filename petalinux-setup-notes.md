@@ -76,6 +76,9 @@ dd if=images/linux/rootfs.ext4 of=/dev/sde2
 
 The rootfs filesystem created by petalinux is too tiny (as built, I was at ~300M), and limits the available space. To use the entire SD card, after running the above `dd` command, run `gparted`. Click on the partition the rootfs is on, and there should be a warning indicator on that partition's label. Then, in the menu: partition -> check. Then write the changes. This should expand filesystem to use the entire card.
 
+### Tweak rootfs
+If there are any modifications you want to make to the filesystem, mount it and move files over, or edit them. For example, I have an /etc/network/interfaces file that I put onto the rootfs to set the board's static ip (I'm sure there's a way to set this in petalinux, but this is the lazy option).
+
 ## Check carrier board DIP switches
 To boot from SD, the TE0703-05's DIP switch #4 must be flipped to ON. On checking my current board configuration, all 4 switches are actually on.
 
