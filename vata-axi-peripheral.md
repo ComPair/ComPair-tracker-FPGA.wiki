@@ -1,4 +1,4 @@
-# Notes on our VATA AXI peripheral
+# Notes on the VATA AXI peripheral
 
 ## AXI registers
 The peripheral is setup with 32 x 32 bit wide registers, 
