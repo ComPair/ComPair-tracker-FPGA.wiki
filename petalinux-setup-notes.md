@@ -27,7 +27,7 @@ This will bring up some menus.
 ### Ensure uart0 is being used for the console stdin/out:
 In the menu, got to Subsystem Hardware Settings -> Serial Settings, and make sure ps7_uart0 is set for primary stdin/stdout
 
-### Setup rootfs to use SD card
+### Setup rootfs to use SD card.
 The default setting has the filesystem in ram, so nothing is persistent. To use a filesystem on disk, from the root menu:
 Image Packaging Configuration -> Root filesystem type. Select "SD card".
 The device node of SD device should be /dev/mmcblk0p2
