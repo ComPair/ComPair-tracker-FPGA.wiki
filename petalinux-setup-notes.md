@@ -41,9 +41,13 @@ You can select different packages to build and include with linux. To select pac
 ```
 petalinux-config -c rootfs
 ```
-For example, look in
-Filesystem Packages -> misc to find packagegroup-core-buildessential (to install gcc and friends). If you go nuts and select too many things it will take a long time to build petalinux
+Tips:
+* Filesystem Packages -> misc to find packagegroup-core-buildessential (to install gcc and friends).
+* Basic system utils can also be found in Filesystem Packages -> console -> utils.
+* `bash`: Fileystem Packages -> base -> shell -> bash
+* `avahi`: Filesystem Packages -> network -> avahi
 
+If you go nuts and select too many things it will take a long time to build petalinux.
 ## Building our kernel modules
 
 ### Setup UIO kernel module
