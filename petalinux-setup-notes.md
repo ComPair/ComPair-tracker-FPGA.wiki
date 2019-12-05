@@ -64,6 +64,13 @@ Then exit to build changes.
 Modify the file `$PROJECT_ROOT/project-spec/meta-user/recipes-bsp/device-tree/files/system-user.dtsi`...
 Currently testing:
 ```  
+/include/ "system-conf.dtsi"
+/ {
+    chosen {
+        bootargs = "console=ttyPS0,115200 earlyprintk root=/dev/mmcblk0p2 rw rootwait uio_pdrv_genirq.of_id=generic-uio";
+    };
+};
+
 &axi_gpio_0 {
     compatible = "generic-uio";
 };
