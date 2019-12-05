@@ -44,26 +44,27 @@ petalinux-config -c rootfs
 For example, look in
 Filesystem Packages -> misc to find packagegroup-core-buildessential (to install gcc and friends). If you go nuts and select too many things it will take a long time to build petalinux
 
-### Setup SPI driver
+## Building our kernel modules
+
+### Setup UIO kernel module
 Run
-```
+``` 
 petalinux-config -c kernel
 ```
-And go to Device Drivers ---> SPI Support ---> and select:
-Cadence SPI controller, Xilinx SPI controller command module, Xilinx Zynq QSPI controller, and User mode SPI device driver support. User mode is necessary for SPI device files to get generated. Other ones I'm not sure about.
+Go through the menu: Device Drivers -> Userspace I/O drivers. Then select:
+* <\*> Userspace I/O platform driver with generic IRQ handling
+* <\*> Userspace platform driver with generic irq and dynamic memory
+Then exit to build changes.
 
-Now, go to `project-spec/meta-user/recipes-bsp/device-tree/files` and edit `system-user.dtsi` to include:
-```
-&spi0 {
-    spidev@0x00 {
-        compatible = "spidev";
-        spi-max-frequency = <50000000>;
-        reg = <0>;
-    };
+### Enable UIO
+Modify the file `$PROJECT_ROOT/project-spec/meta-user/recipes-bsp/device-tree/files/system-user.dtsi`...
+Currently testing:
+```  
+&axi_gpio_0 {
+    compatible = "generic-uio";
 };
 ```
-To use other slave selects, create `spidev@0x01` that has `reg = <1>;`.
-[Here's where I got this SPI info](https://blog.hackster.io/microzed-chronicles-using-spidev-in-petalinux-18ff937807c5)
+
 
 ## Build petalinux
 From the project directory, run `petalinux-build`.
