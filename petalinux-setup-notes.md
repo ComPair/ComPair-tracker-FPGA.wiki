@@ -11,6 +11,10 @@ This could be only a linux or ubuntu thing, but after installing, petalinux-conf
 $ ln -s $PETALINUX_ROOT/components/yocto/source $PETALINUX_ROOT/components/yocto/source/arm`
 ```
 
+## Other note
+Check your project directory's build/ directory for logs if you run into other errors.
+One error to note: petalinux requires `python2` to be the default python!
+
 ## Create petalinux project
 From within the petalinux install directory, run `source settings.sh`. Then
 ```
