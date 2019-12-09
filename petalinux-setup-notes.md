@@ -50,17 +50,21 @@ Tips:
 If you go nuts and select too many things it will take a long time to build petalinux.
 ## Building our kernel modules
 
-### Setup UIO kernel module (if using uio)
+### Configure the kernel
 Run
 ``` 
 petalinux-config -c kernel
 ```
+
+[To setup fpga programming from linux](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18841645/Solution+Zynq+PL+Programming+With+FPGA+Manager)
+
+#### To build uio:
 Go through the menu: Device Drivers -> Userspace I/O drivers. Then select:
 * <\*> Userspace I/O platform driver with generic IRQ handling
 * <\*> Userspace platform driver with generic irq and dynamic memory
 Then exit to build changes.
 
-### Enable UIO (if using uio)
+#### To enable UIO
 Modify the file `$PROJECT_ROOT/project-spec/meta-user/recipes-bsp/device-tree/files/system-user.dtsi`...
 Currently testing the following w/gpio to receive interrupts through uio:
 ```  
