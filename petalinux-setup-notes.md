@@ -50,7 +50,7 @@ Tips:
 If you go nuts and select too many things it will take a long time to build petalinux.
 ## Building our kernel modules
 
-### Setup UIO kernel module
+### Setup UIO kernel module (if using uio)
 Run
 ``` 
 petalinux-config -c kernel
@@ -60,9 +60,9 @@ Go through the menu: Device Drivers -> Userspace I/O drivers. Then select:
 * <\*> Userspace platform driver with generic irq and dynamic memory
 Then exit to build changes.
 
-### Enable UIO
+### Enable UIO (if using uio)
 Modify the file `$PROJECT_ROOT/project-spec/meta-user/recipes-bsp/device-tree/files/system-user.dtsi`...
-Currently testing:
+Currently testing the following w/gpio to receive interrupts through uio:
 ```  
 /include/ "system-conf.dtsi"
 / {
