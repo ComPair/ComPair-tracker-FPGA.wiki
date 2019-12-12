@@ -6,7 +6,8 @@ How the AXI registers are allocated:
 * register 0: control register
 * register 1: hold time (lowest 16 bits). True delay is set value * 10 ns. Set at any point to change hold time delay.
 * register 2: cal dac value (lowest 12 bits)
-* registers 3 - 19: configuration
+* register 3: power cycle delay
+* registers 4 - 20: configuration
 
 ## The Control Register
 Upon writing to the 0th register, some action will happen depending on what is written.
@@ -14,4 +15,5 @@ Upon writing to the 0th register, some action will happen depending on what is w
 * Writing 1: read out the current ASIC configuation register to BRAM
 * Writing 2: set the calibration DAC value with what is currently in AXI register 2
 * Writing 3: trigger the calibration pulse
-* Writing 4 (or anything else): indicates read data is done.
+* Writing 4: power cycle the asic for `power cycle delay` (register 3 value) number of clock cycles
+* Writing 5 (or anything else): indicates read data is done.
