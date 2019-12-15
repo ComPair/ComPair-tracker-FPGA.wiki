@@ -18,4 +18,4 @@ Upon writing to the 0th register, some action will happen depending on what is w
 * Writing 3: trigger the calibration pulse
 * Writing 4: Trigger internal calibration pulse.
 * Writing 5: power cycle the asic for `power cycle delay` (register 3 value) number of clock cycles
-* Writing 6 (or anything else): indicates read data is done.
+* Writing 6 (or anything else): shouldn't do anything
