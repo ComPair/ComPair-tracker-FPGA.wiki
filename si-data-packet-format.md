@@ -11,6 +11,7 @@ XXX
 * Global timer (64 bits). Free-running clock counter
 * Lifetime counter (64 bits). Clock counter. Increments while in `IDLE` state
 * Event type (16 bits)
+* Event counter (32 bits). 
 #### PS-generated data
 * System time (64 bits)
 
