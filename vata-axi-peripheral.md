@@ -4,13 +4,15 @@
 The peripheral is setup with 64 x 32 bit wide registers. The first 32 registers are primarily registers that are written to. The second 32 are registers to read out, containing information from the PL.
  
 How the AXI registers are allocated:
+
+### Write registers
 * register 0: control register
 * register 1 - 17 : configuration register to send to ASIC
 * register 18: hold time (lowest 16 bits). True is set value * 10 ns. Set at any point to change hold time delay.
 * register 19: cal dac value (lowest 12 bits)
 * register 20: power cycle delay
 * registers 21: trigger ack timeout
-
+### Read registers
 * register 32-48: read-only, configuration register output from ASIC
 * register 49-50: running counter out
 * register 51-52: live-time counter out
