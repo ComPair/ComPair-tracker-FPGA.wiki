@@ -23,7 +23,7 @@ Upon writing to the 0th register, some action will happen depending on what is w
 * Writing 0: set the ASIC configuation register with what is currently in AXI registers 3-19
 * Writing 1: read out the current ASIC configuation register to BRAM
 * Writing 2: set the calibration DAC value with what is currently in AXI register 2
-* Writing 3: trigger the calibration pulse
+* Writing 3: Trigger the external calibration pulse
 * Writing 4: Trigger internal calibration pulse.
 * Writing 5: power cycle the asic for `power cycle delay` (register 3 value) number of clock cycles
 * Writing 6: Reset the running/live clocks
