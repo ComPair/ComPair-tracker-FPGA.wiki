@@ -6,7 +6,7 @@ The peripheral is setup with 64 x 32 bit wide registers. The first 32 registers 
 How the AXI registers are allocated:
 * register 0: control register
 * register 1 - 17 : configuration register to send to ASIC
-* register 18: hold time (lowest 16 bits). True delay is set value * 10 ns. Set at any point to change hold time delay.
+* register 18: hold time (lowest 16 bits). True is set value * 10 ns. Set at any point to change hold time delay.
 * register 19: cal dac value (lowest 12 bits)
 * register 20: power cycle delay
 * registers 21: trigger ack timeout
