@@ -14,6 +14,7 @@ How the AXI registers are allocated:
 * register 32-48: read-only, configuration register output from ASIC
 * register 49-50: running counter out
 * register 51-52: live-time counter out
+* register 53: Event counter out
 
 ## The Control Register
 Upon writing to the 0th register, some action will happen depending on what is written.
@@ -24,4 +25,5 @@ Upon writing to the 0th register, some action will happen depending on what is w
 * Writing 4: Trigger internal calibration pulse.
 * Writing 5: power cycle the asic for `power cycle delay` (register 3 value) number of clock cycles
 * Writing 6: Reset the running/live clocks
-* Writing 6 (or anything else): shouldn't do anything
+* Writing 7: Reset the event counter
+* Writing 8 (or anything else): shouldn't do anything
