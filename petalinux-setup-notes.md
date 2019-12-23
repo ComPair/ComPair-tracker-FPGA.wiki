@@ -128,5 +128,8 @@ Currently, all c-code targeting the arm is contained in a petalinux app named `v
 ```
 petalinux-build -c vatactrl -x compile
 ```
-
+This will compile binaries that run on the arm ps, and will place them in the following obvious place:
+```
+$(PETALINUX_PROJECT_ROOT)/build/tmp/work/cortexa9hf-neon-xilinx-linux-gnueabi/vatactrl/1.0-r0/build/src
+```
 
