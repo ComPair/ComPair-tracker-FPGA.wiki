@@ -122,3 +122,11 @@ Stick in the SD card and power it on! You should plug in the USB cable and try a
 There are no user accounts setup at this point, so login with root, which is setup with the default password root (I think... I'm remembering this from weeks ago) 
 
 
+# Cross-compiling with Petalinux
+
+Currently, all c-code targeting the arm is contained in a petalinux app named `vatactrl`. It is possible to compile all of `vatactrl`'s executables without building anything else in petalinux with the following:
+```
+petalinux-build -c vatactrl -x compile
+```
+
+
