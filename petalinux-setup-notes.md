@@ -49,6 +49,7 @@ Tips:
 
 If you go nuts and select too many things it will take a long time to build petalinux.
 ## Building our kernel modules
+NOTE: The following steps for customizing the kernel are not necessary, as we have stepped back from using uio!!!
 
 ### Configure the kernel
 Run
