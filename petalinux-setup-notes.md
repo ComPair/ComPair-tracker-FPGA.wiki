@@ -46,6 +46,7 @@ Tips:
 * Basic system utils can also be found in Filesystem Packages -> console -> utils.
 * `bash`: Fileystem Packages -> base -> shell -> bash
 * `avahi`: Filesystem Packages -> network -> avahi
+* `ssh-keygen`: Filesystem Packages -> network -> openssh -> openssh-keygen
 
 If you go nuts and select too many things it will take a long time to build petalinux.
 ## Building our kernel modules
