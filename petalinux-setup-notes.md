@@ -135,7 +135,7 @@ $(PETALINUX_PROJECT_ROOT)/build/tmp/work/cortexa9hf-neon-xilinx-linux-gnueabi/va
 
 # Helpful tweaks
 Here are some notes on modifications that I've made to the built petalinux system, which tends to be helpful
-## ssh keys
+## SSH keys
 Setting up password-less ssh'ing onto the si-layer system is straightforward (put your pubkey on si-layer, in /home/root/.ssh/authorized_keys). Setting up passwordless ssh'ing *from* the si-layer system is different, since we build the system to use dropbear (lightweight ssh server/client).
 
 First, use `dropbearkey` to generate you ssh key on the si-layer:
@@ -154,3 +154,12 @@ ssh -i ~/.ssh/id_rsa USER@HOST
 ```
 To avoid using the `-i` option, either create an alias for ssh, or make a link in .ssh for id_rsa -> id_dropbear
 
+## Profiles
+Files under `/etc/profile.d` get run when starting a login shell. This seems to be the way to setup session preferences, instead of using a .bashrc. For example, I have the following contents in a file `/etc/profile.d/my_profile.sh`:
+```bash
+export PS1="\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ "
+alias ls='ls --color=auto'
+alias ll='ls -l'
+alias python='python3'
+export PATH=$HOME/bin:$HOME/scripts:$PATH
+```
