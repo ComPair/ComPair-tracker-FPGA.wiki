@@ -46,7 +46,6 @@ Tips:
 * Basic system utils can also be found in Filesystem Packages -> console -> utils.
 * `bash`: Fileystem Packages -> base -> shell -> bash
 * `avahi`: Filesystem Packages -> network -> avahi
-* `ssh-keygen`: Filesystem Packages -> network -> openssh -> openssh-keygen
 
 If you go nuts and select too many things it will take a long time to build petalinux.
 ## Building our kernel modules
@@ -133,4 +132,25 @@ This will compile binaries that run on the arm ps, and will place them in the fo
 ```
 $(PETALINUX_PROJECT_ROOT)/build/tmp/work/cortexa9hf-neon-xilinx-linux-gnueabi/vatactrl/1.0-r0/build/src
 ```
+
+# Helpful tweaks
+Here are some notes on modifications that I've made to the built petalinux system, which tends to be helpful
+## ssh keys
+Setting up password-less ssh'ing for ssh'ing onto the si-layer system is straightforward (put your pubkey in /home/root/.ssh/authorized_keys). Setting up passwordless ssh'ing *from* the si-layer system is different, since we build the system to use dropbear (lightweight ssh server/client).
+
+First, use `dropbearkey` to generate you ssh key on the si-layer:
+```
+dropbearkey -t rsa -f ~/.ssh/id_rsa
+```
+Now create your public key to share:
+```
+dropbearkey -y -f ~/.ssh/id_rsa | grep “^ssh-rsa ” >> ~/.ssh/id_rsa.pub
+```
+The id_rsa.pub file can then be placed on the machine's you want to ssh into from the si-layer in the usual way.
+
+Now, when ssh'ing from the si-layer, you have to specify that you want to use the given ssh key:
+```
+ssh -i ~/.ssh/id_rsa USER@HOST
+```
+To avoid using the `-i` option, either create an alias for ssh, or make a link in .ssh for id_rsa -> id_dropbear
 
