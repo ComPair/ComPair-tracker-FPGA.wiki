@@ -136,7 +136,7 @@ $(PETALINUX_PROJECT_ROOT)/build/tmp/work/cortexa9hf-neon-xilinx-linux-gnueabi/va
 # Helpful tweaks
 Here are some notes on modifications that I've made to the built petalinux system, which tends to be helpful
 ## ssh keys
-Setting up password-less ssh'ing for ssh'ing onto the si-layer system is straightforward (put your pubkey in /home/root/.ssh/authorized_keys). Setting up passwordless ssh'ing *from* the si-layer system is different, since we build the system to use dropbear (lightweight ssh server/client).
+Setting up password-less ssh'ing onto the si-layer system is straightforward (put your pubkey on si-layer, in /home/root/.ssh/authorized_keys). Setting up passwordless ssh'ing *from* the si-layer system is different, since we build the system to use dropbear (lightweight ssh server/client).
 
 First, use `dropbearkey` to generate you ssh key on the si-layer:
 ```
