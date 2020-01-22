@@ -4,7 +4,7 @@
 
 The ZMQ "draft version" contains unstable but useful features. Notably it includes support for UDP.
 
-We'll focus development on libzmq-4.3.2; the API might change in future versions, but we'll just use 4.3.2 for ComPair.
+We'll focus development on libzmq-4.3.2; unstable here means the API might change in future versions for the "draft" interfaces, but we'll just use 4.3.2 for ComPair.
 
 ## Building libzmq-4.3.2
 * Download the release from: [[https://github.com/zeromq/libzmq/releases/tag/v4.3.2]]
@@ -15,7 +15,7 @@ make && make install
 ```
 
 ## Building pyzmq
-If you want to have `pyzmq` with UDP support, you will need to build `pyzmq` yourself. No pip install. Sad face emoticon.
+If you want to have `pyzmq` with UDP/other-draft-feature support, you will need to build `pyzmq` yourself. No pip install. Sad face emoticon.
 * Download pyzmq: https://github.com/zeromq/pyzmq
 * Configure to use drafts, and point to where you installed libzmq. In my example, I installed to `$LIBZMQ_INSTALL_PREFIX`
 ```bash
@@ -31,3 +31,4 @@ If you want `cppzmq` to include the draft stuff, make sure that somewhere before
 ```c++
 #define ZMQ_BUILD_DRAFT_API
 ```
+You could also edit your zmq.hpp file to define the macro if you feel so bold.
