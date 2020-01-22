@@ -164,3 +164,6 @@ alias ll='ls -l'
 alias python='python3'
 export PATH=$HOME/bin:$HOME/scripts:$PATH
 ```
+
+# Notes on compiling specific software for petalinux
+* [[ Compiling ZMQ draft | compiling-zmq-draft ]]
