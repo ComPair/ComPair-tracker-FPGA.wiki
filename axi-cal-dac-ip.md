@@ -4,7 +4,7 @@
 The peripheral is set up with 8x32-bit registers that are all used as *write* registers. 
 
 ## Proposed register allocation:
-* Register 0: testing state. 
+* Register 0: Testing state. 
     * reg0(0) = calibration pulse enable
     * reg0(1) = vata trigger enable
     * reg0(2) = vata fast or trigger enable
