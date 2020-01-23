@@ -3,6 +3,20 @@
 ## AXI registers
 The peripheral is set up with 8x32-bit registers that are all used as *write* registers. 
 
+## Proposed register allocation:
+* Register 0: testing state. 
+    * reg0(0) = calibration pulse enable
+    * reg0(1) = vata trigger enable
+    * reg0(2) = vata fast or trigger enable
+* Register 1: Initiate pulses on rising edge of reg1(0)
+* Register 2: Calibration pulse width
+* Register 3: Vata trigger out delay
+* Register 4: Number of pulses to generate. If 0, then send out pulses as long as reg1(0) is high
+* Register 5: Delay between pulses
+* Register 6: Cal Dac send trigger (on rising edge of reg6(0))
+* Register 7: Cal Dac value
+
+## Previous allocation:
 ### Write register
 For initiating calibration pulses:
 * register 0: set to 0x1 to initiate pulse sending. Needs to be set back to zero when done (this will need a fix once the ability to send multiple pulses has been implemented). 
