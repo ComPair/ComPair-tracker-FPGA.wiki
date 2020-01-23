@@ -7,7 +7,7 @@ The peripheral is set up with 8x32-bit registers that are all used as *write* re
 * Register 0: Testing state. 
     * reg0(0) = calibration pulse enable
     * reg0(1) = vata trigger enable
-    * reg0(2) = vata fast or trigger disable
+    * reg0(2) = vata fast-or trigger disable
 * Register 1: Initiate pulses on rising edge of reg1(0)
 * Register 2: Calibration pulse width
 * Register 3: Vata trigger out delay
