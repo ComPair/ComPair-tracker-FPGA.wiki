@@ -21,10 +21,8 @@ How the AXI registers are allocated:
 Upon writing to the 0th register, some action will happen depending on what is written.
 * Writing 0: set the ASIC configuation register with what is currently in AXI registers 1-17
 * Writing 1: read out the current ASIC configuation register, save to AXI reg's 32-48
-* Writing 2: set the calibration DAC value with what is currently in AXI register 2
-* Writing 3: Trigger the external calibration pulse
-* Writing 4: Trigger internal calibration pulse.
-* Writing 5: power cycle the asic for `power cycle delay` (register 3 value) number of clock cycles
-* Writing 6: Reset the running/live clocks
-* Writing 7: Reset the event counter
-* Writing 8 (or anything else): shouldn't do anything
+* Writing 2: Trigger internal calibration pulse.
+* Writing 3: power cycle the asic for `power cycle delay` (register 3 value) number of clock cycles
+* Writing 4: Reset the running/live clocks
+* Writing 5: Reset the event counter
+* Writing 6 (or anything else): shouldn't do anything
