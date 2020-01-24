@@ -9,14 +9,13 @@ How the AXI registers are allocated:
 * register 0: control register
 * register 1 - 17 : configuration register to send to ASIC
 * register 18: hold time (lowest 16 bits). True value in seconds is `set value * 10 ns`. Set at any point to change hold time delay.
-* register 19: cal dac value (lowest 12 bits)
-* register 20: power cycle delay
-* registers 21: trigger ack timeout
+* register 19: power cycle delay
+* registers 20: trigger ack timeout
 ### Read registers
-* register 32-48: read-only, configuration register output from ASIC
-* register 49-50: running counter out
-* register 51-52: live-time counter out
-* register 53: Event counter out
+* register 31-47: read-only, configuration register output from ASIC
+* register 48-49: running counter out
+* register 50-51: live-time counter out
+* register 52: Event counter out
 
 ## The Control Register
 Upon writing to the 0th register, some action will happen depending on what is written.
