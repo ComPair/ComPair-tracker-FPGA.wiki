@@ -14,9 +14,11 @@ This page describes the data packet format for the data emitted by each silicon 
 | 4 | event counter |
 | 1 | number of asics | |
 | 2 | asic(0) number of bytes |
-| 2 | asic(i) number of bytes |
+| ... | ... |
+| 2 | asic(N-1) number of bytes |
 | asic(0) number of bytes | asic(0) data|
-| asic(i) number of bytes | asic(i) data|
+| ... | ...|
+| asic(N-1) number of bytes | asic(N-1) data|
 
 Note that the last two fields are repeated for however many asics are being readout on the given silicon layer.
 The packing order is that first the asic data count fields appear, and after all asic data count comes asic data.
