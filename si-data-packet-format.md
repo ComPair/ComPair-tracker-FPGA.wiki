@@ -13,7 +13,7 @@ This page describes the data packet format for the data emitted by each silicon 
 | 2 | event type |
 | 4 | event counter |
 | 1 | number of asics | |
-| 2 | asic(0 number of bytes |
+| 2 | asic(0) number of bytes |
 | 2 | asic(i) number of bytes |
 | asic(0) number of bytes | asic(0) data|
 | asic(i) number of bytes | asic(i) data|
