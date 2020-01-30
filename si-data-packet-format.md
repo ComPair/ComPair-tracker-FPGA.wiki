@@ -20,12 +20,6 @@ This page describes the data packet format for the data emitted by each silicon 
 | ... | ...|
 | asic(N-1) number of bytes | asic(N-1) data|
 
-Note that the last two fields are repeated for however many asics are being readout on the given silicon layer.
-The packing order is that first the asic data count fields appear, and after all asic data count comes asic data.
-
-
-
-
 
 ## Target format:
 ### Event-wide data
