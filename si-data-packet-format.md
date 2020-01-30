@@ -3,7 +3,24 @@
 This page describes the data packet format for the data emitted by each silicon layer
 
 ## Current format:
-XXX
+|number of bytes | content|
+|----------------|--------|
+| 2 | packet size |
+| 1 | header size |
+| 2 | packet flags |
+| 8 | real-time counter |
+| 8 | live-time counter |
+| 2 | event type |
+| 4 | event counter |
+| 1 | number of asics | |
+| 2 | asic(i) number of bytes |
+| asic(i) number of bytes | asic(i) data|
+
+Note that the last two fields are repeated for however many asics are being readout on the given silicon layer.
+
+
+
+
 
 ## Target format:
 ### Event-wide data
