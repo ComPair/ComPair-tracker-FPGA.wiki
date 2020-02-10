@@ -16,6 +16,9 @@ Check your project directory's build/ directory for logs if you run into other e
 One error to note: petalinux requires `python2` to be the default python!
 
 ## Create petalinux project
+*The petalinux project is already created!!! Just go to the ComPair-tracker-FPGA source root, and from there the project should be in src/petalinux/si-layer*
+
+But if you want to build a new project anyways:
 From within the petalinux install directory, run `source settings.sh`. Then
 ```
 petalinux-create --type project --template zynq --name <PROJECT-NAME>
