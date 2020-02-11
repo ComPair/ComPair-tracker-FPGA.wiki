@@ -168,5 +168,23 @@ alias python='python3'
 export PATH=$HOME/bin:$HOME/scripts:$PATH
 ```
 
+## Networking
+In order to setup the board with a static IP, you need to edit /etc/network/interfaces.
+The next steps are written from memory, so they are probably more in the spirit of what to put
+in the interfaces file, than what is exactly needed.
+
+To edit the file, you can either start up the board, and login via the uart interface. The other alternative is to mount the SD card while it is plugged in to your computer.
+
+Let's assume the interface name is `eth0`. It could be something else... you can check with the `ip a` command what it actually is while logged in over uart.
+
+Now, assume you want to use IP address 192.168.1.99. Then, include the following stanza in the interfaces file:
+```
+auto eth0
+iface eth0 inet static
+address 192.168.1.99
+netmask 255.255.255.0
+```
+You may also need to specify a gateway or broadcast? I will update once I can see what was done
+
 # Notes on compiling specific software for petalinux
 * [[ Compiling ZMQ draft | compiling-zmq-draft ]]
