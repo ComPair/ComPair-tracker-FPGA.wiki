@@ -15,7 +15,7 @@ When the settings come up, I don't select anything.
 The vatactrl app is found in:
 `ComPair-tracker-FPGA/src/petalinux/si-layer/project-spec/meta-user/recipes-apps/vatactrl`
 
-I don't know what a bb file is, but you will have to edit
+You will have to edit the vatactrl bitbake recipe:
 `ComPair-tracker-FPGA/src/petalinux/si-layer/project-spec/meta-user/recipes-apps/vatactrl/vatactrl.bb`.
 Specificall, edit `COMPAIR_TRACKER_FPGA_ROOT` to be the path to the repo.
 
