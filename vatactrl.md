@@ -47,9 +47,11 @@ Usage: vatactrl ASIC-NUM [OPTIONS]
     --read-fifo         : read the entire fifo, each packet to a single line of stdout
 ```
 
+Note that options can be chained together to do multiple things in a single command. And you must always have the first argument as the asic number
+
 ### Examples
 
 * Enable triggering for ASIC 0: `vatactrl 0 --trigger-enable`
 * Print out ASIC 0's fifo count, and then counters: `vatactrl 0 --get-n-fifo --get-counters`
-* Set ASIC 0's config to the local file: `vatactrl 0 --set-config /home/root/config.default`
+* Set ASIC 0's config to the local file saved to `/home/root/default.config`: `vatactrl 0 --set-config /home/root/default.config`
 
