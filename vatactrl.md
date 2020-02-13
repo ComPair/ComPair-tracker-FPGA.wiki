@@ -1,0 +1,28 @@
+# vatactrl
+
+## Build steps
+`vatactrl` is setup as a petalinux user-space application. But it relies on the header files produced when you make a BSP for the vivado project. So..
+
+### 1) Build the BSP
+Compile the vivado design, and run "export hardware". Then, launch the SDK.
+Then, create the BSP with File -> New -> Board Support Package.
+I make it with all defaults (you shouldn't have to change anything).
+When the settings come up, I don't select anything.
+
+### 2) Modify the `vatactrl` bb file
+The vatactrl app is found in:
+`ComPair-tracker-FPGA/src/petalinux/si-layer/project-spec/meta-user/recipes-apps/vatactrl`
+
+You will have to edit
+`ComPair-tracker-FPGA/src/petalinux/si-layer/project-spec/meta-user/recipes-apps/vatactrl/vatactrl.bb`.
+Specificall, edit `COMPAIR_TRACKER_FPGA_ROOT` to be the path to the repo.
+
+### 3) Cross-compile vatactrl
+While in `ComPair-tracker-FPGA/src/petalinux/si-layer`, run:
+```bash
+$ petalinux-build -c vatactrl -x compile
+```
+This will produce the vatactrl executable. You should be able to find it in the awfully buried location of:
+`ComPair-tracker-FPGA/src/petalinux/si-layer/build/tmp/work/cortexa9hf-neon-xilinx-linux-gnueabi/vatactrl/1.0-r0/build/src/vatactrl`
+
+You should scp that to the silayer. From there, if you just run `vatactrl`, a reasonably good help message should appear.
