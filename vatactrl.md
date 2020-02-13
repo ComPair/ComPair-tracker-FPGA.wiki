@@ -1,6 +1,6 @@
 # vatactrl
 
-`vatactrl` is a command-line tool that you run on the silicon layer. It is one way to control the VATA's. And if you are ssh'd onto the silicon layer, it is probably the simplest if you want to perform interactions by hand.
+`vatactrl` is a command-line tool that you run on the silicon layer. It is one way to control the VATA's. And if you are ssh'd onto the silicon layer, it is probably the simplest if you want to do things by hand.
 
 ## Build steps
 `vatactrl` is setup as a petalinux user-space application. But it relies on the header files produced when you make a BSP for the vivado project. So..
