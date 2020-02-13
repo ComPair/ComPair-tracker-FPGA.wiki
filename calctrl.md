@@ -24,4 +24,24 @@ If you run into errors related to macros not being defined, make sure that the i
 ### 5) scp the elf over
 The executable will end up in ComPair-tracker-FGPA/work/zynq/zynq.sdk/calctrl/Debug/calctrl.elf. You can scp it to the silayer.
 
- 
+## Usage
+```
+Usage: calctrl [OPTIONS] [PULSE-FIRE-CMDS]
+  OPTIONS:
+    --cal-pulse-disable   : Disable the firing of calibration pulses.
+                          : Default behavior: cal pulse is enabled.
+    --vata-trigger-enable : Enable firing of vata triggers with calibration pulses.
+                          : Default behavior: vata triggers disabled.
+    --fast-or-disable     : Disable the fast-or trigger acceptance by vatas.
+                          : Default behavior: fast-or is enabled.
+    --pulse-width WIDTH   : Set the pulse width in number of clock cycles.
+    --trigger-delay DELAY : Set the trigger delay in number of clock cyles.
+    --repeat-delay DELAY  : Set the delay between successive calibration pulses.
+    --set-cal-dac VALUE   : Set the calibration dac value.
+  PULSE-FIRE-CMDS: only one of the below may be specified:
+    --start      : Start firing infinite train of calibration pulses.
+    --stop       : Stop firing infinite set of calibration pulses.
+    --n-pulses N : Fire N calibration pulses.
+```
+
+*All-caps things are variables that you set. Do not write those out verbatim!*
