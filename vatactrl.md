@@ -9,11 +9,11 @@ Then, create the BSP with File -> New -> Board Support Package.
 I make it with all defaults (you shouldn't have to change anything).
 When the settings come up, I don't select anything.
 
-### 2) Modify the `vatactrl` bb file
+### 2) Modify the vatactrl bb file
 The vatactrl app is found in:
 `ComPair-tracker-FPGA/src/petalinux/si-layer/project-spec/meta-user/recipes-apps/vatactrl`
 
-You will have to edit
+I don't know what a bb file is, but you will have to edit
 `ComPair-tracker-FPGA/src/petalinux/si-layer/project-spec/meta-user/recipes-apps/vatactrl/vatactrl.bb`.
 Specificall, edit `COMPAIR_TRACKER_FPGA_ROOT` to be the path to the repo.
 
