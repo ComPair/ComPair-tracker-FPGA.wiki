@@ -25,4 +25,25 @@ $ petalinux-build -c vatactrl -x compile
 This will produce the vatactrl executable. You should be able to find it in the awfully buried location of:
 `ComPair-tracker-FPGA/src/petalinux/si-layer/build/tmp/work/cortexa9hf-neon-xilinx-linux-gnueabi/vatactrl/1.0-r0/build/src/vatactrl`
 
-You should scp that to the silayer. From there, if you just run `vatactrl`, a reasonably good help message should appear.
+You should scp that to the silayer, and hopefully you are good to go!
+
+## Usage
+```
+Usage: vatactrl ASIC-NUM [OPTIONS]
+  ASIC-NUM : Number of the ASIC we are targeting
+  OPTIONS:
+    --set-config FNAME  : set configuration from file FNAME
+    --get-config FNAME  : get configuration, write to file FNAME
+    --set-hold HOLD     : set the ASIC hold time to HOLD clk-cycles
+    --get-hold          : write ASIC hold time to stdout
+    --get-counters      : print 'running' and 'live' counters to stdout
+    --reset-counters    : reset the 'running' and 'live' counters
+    --trigger-enable    : enable triggered data readout
+    --trigger-disable   : disable triggered data readout
+    --get-event-count   : print event counter to stdout
+    --reset-event-count : reset the event counter
+    --get-n-fifo        : print number of data packets in fifo to stdout
+    --single-read-fifo  : read a single data packet, print to stdout
+    --read-fifo         : read the entire fifo, each packet to a single line of stdout
+```
+
