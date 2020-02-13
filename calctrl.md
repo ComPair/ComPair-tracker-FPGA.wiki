@@ -43,5 +43,23 @@ Usage: calctrl [OPTIONS] [PULSE-FIRE-CMDS]
     --stop       : Stop firing infinite set of calibration pulses.
     --n-pulses N : Fire N calibration pulses.
 ```
-
 *All-caps things are variables that you set. Do not write those out verbatim!*
+
+### Example
+* Set the pulse height to whatever corresponds to 2048:
+```
+calctrl --set-cal-dac 2048
+```
+* Set the pulse width, repetition delay, and repeatedly fire:
+```
+calctrl --pulse-width 100 --repetition-delay 100 --start
+```
+* Stop endless calibration pulses
+```
+calctrl --stop
+``
+
+Note: I do not think calibration settings (pulse-width, repetition delay, ect) are persistent, so you should set them each time if you don't like the defaults
+
+
+
