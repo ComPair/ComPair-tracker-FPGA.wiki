@@ -57,7 +57,7 @@ calctrl --pulse-width 100 --repetition-delay 100 --start
 * Stop endless calibration pulses
 ```
 calctrl --stop
-``
+```
 
 Note: I do not think calibration settings (pulse-width, repetition delay, ect) are persistent, so you should set them each time if you don't like the defaults
 
