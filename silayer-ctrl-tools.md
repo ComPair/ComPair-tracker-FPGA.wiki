@@ -6,7 +6,7 @@ This is a command-line tool to execute asic-specific tasks. [[ More detals here 
 ## calctrl
 This is a command-line tool to do stuff with the external calibrator. [[ More details here | calctrl ]]
 
-## dactrl
+## dacctrl
 This is a command-line tool to control the DAC121S101's. [[ More details here | dacctrl ]]
 
 ## silayer_server
