@@ -36,6 +36,9 @@ https://github.com/zeromq/cppzmq/releases/tag/v4.6.0
 
 Install this to a reasonable location on the zynq. Note that you could just take the zmq.hpp file and copy it to an include directory, and it would be installed.
 
+### Copy our .hpp files to the zynq
+I am unsure if this is necessary, but scp the .hpp files you used to build the sictrl library to the zynq, putting them somewhere reasonable
+
 ### Build `silayer_server`
 scp the directory found at
 `ComPair-tracker-FPGA/src/petalinux/apps/silayer-server` onto the zynq.
