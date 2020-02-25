@@ -5,7 +5,7 @@ This is a persistent server that runs on the zynq. While it is running, you can 
 ## Build steps
 
 ### Build sictrl library
-We will need to combine the vata_ctrl.cpp and cal_ctrl.cpp together in a library, which we'll call silayer. 
+We will need to combine the vata_ctrl.cpp and cal_ctrl.cpp together in a library, which we'll call sictrl. 
 Soon this will also include dac_ctrl.cpp, but not yet.
 
 Ordinarily we would use petalinux for this; until the issues with calctrl are resolved, we will have to use the vivado SDK to build the library.
