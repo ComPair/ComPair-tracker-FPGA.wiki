@@ -11,7 +11,7 @@ Soon this will also include dac_ctrl.cpp, but not yet.
 Ordinarily we would use petalinux for this; until the issues with calctrl are resolved, we will have to use the vivado SDK to build the library.
 
 To start the library project, in Vivado SDK:
-File -> New -> Other, and select "Xilinx", then "Library Project". I name the library `sictrl`, since it's rolling all the *ctrl stuff together. I also choose to build a static library.
+File -> New -> Other, and select "Xilinx", then "Library Project". I name the library `sictrl`, since it's rolling all the *ctrl stuff together. *Choose the static library option and C++ project."
 
 Now, copy the cal_ctrl.cpp and vata_ctrl.cpp into the project's source directory. These files can be found in our petalinux application:
 `ComPair-tracker-FPGA/src/petalinux/si-layer/project-spec/meta-user/recipes-apps/vatactrl/files/vatactrl/src`
