@@ -27,10 +27,10 @@ Now, build the project, and the library should show up in the Debug folder. scp 
 
 ### Build zmq on the zynq
 Get the zmq source:
-https://github.com/zeromq/libzmq/releases/tag/v4.3.2
+https://github.com/zeromq/libzmq/releases/tag/v4.3.2 .
 Build this on the zynq. Install to a reasonable location (like, set the prefix to $HOME)
 
-Next, get the header-only cpp bindings:
+Next, get the header-only c++ bindings:
 https://github.com/zeromq/cppzmq/releases/tag/v4.6.0
 And install this to a reasonable location on the zynq. Note that you could just take the zmq.hpp file and copy it to an include directory, and it would be installed.
 
