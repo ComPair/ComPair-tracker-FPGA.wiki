@@ -23,16 +23,18 @@ After copying the files, refresh the library project.
 
 Now, you will need to include the xilinx headers. Right click on the `sictrl` folder, and select Properties. Go Down to C/C++ Build -> Settings, and click Directories. Hit the little page with the green plus symbol to add an include path. Add the include path under petalinux_bsp, which should have been automatically built.
 
-Now, build the project, and the library should show up in the Debug folder. scp libsictrl.a over to the zynq, to a sensible location, say /home/root/lib/
+Now, build the project, and the library should show up in the Debug folder. scp libsictrl.a over to the zynq, to a sensible location, say `/home/root/lib/`
 
 ### Build zmq on the zynq
 Get the zmq source:
-https://github.com/zeromq/libzmq/releases/tag/v4.3.2 .
+https://github.com/zeromq/libzmq/releases/tag/v4.3.2
+
 Build this on the zynq. Install to a reasonable location (like, set the prefix to $HOME)
 
 Next, get the header-only c++ bindings:
 https://github.com/zeromq/cppzmq/releases/tag/v4.6.0
-And install this to a reasonable location on the zynq. Note that you could just take the zmq.hpp file and copy it to an include directory, and it would be installed.
+
+Install this to a reasonable location on the zynq. Note that you could just take the zmq.hpp file and copy it to an include directory, and it would be installed.
 
 ### Build `silayer_server`
 scp the directory found at
