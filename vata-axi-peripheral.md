@@ -10,7 +10,7 @@ How the AXI registers are allocated:
 * register 1 - 17 : configuration register to send to ASIC
 * register 18: hold time (lowest 16 bits). True value in seconds is `set value * 10 ns`. Set at any point to change hold time delay.
 * register 19: power cycle delay
-* registers 20: trigger ack timeout
+* register 20: trigger ack timeout
 ### Read registers
 * register 31-47: read-only, configuration register output from ASIC
 * register 48-49: running counter out
