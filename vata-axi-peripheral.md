@@ -11,6 +11,7 @@ How the AXI registers are allocated:
 * register 18: hold time (lowest 16 bits). True value in seconds is `set value * 10 ns`. Set at any point to change hold time delay.
 * register 19: power cycle delay
 * register 20: trigger ack timeout
+* register 21: trigger ena mask. Currently just the 3 least significant digits: (MSB,...,LSB) = (..., cal-trigger-ena, trigger-ack-ena, si-hit-fast-or-ena)
 ### Read registers
 * register 31-47: read-only, configuration register output from ASIC
 * register 48-49: running counter out
