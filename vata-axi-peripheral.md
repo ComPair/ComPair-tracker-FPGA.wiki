@@ -15,7 +15,6 @@ How the AXI registers are allocated:
     * Bit 0: fast-or trigger enable
     * Bit 1: trigger-ack trigger enable
     * Bit 2: local fast-or trigger enable
-* register 22: force trigger. *NOT YET IMPLEMENTED*
 ### Read registers
 * register 31-47: read-only, configuration register output from ASIC
 * register 48-49: running counter out
@@ -30,4 +29,5 @@ Upon writing to the 0th register, some action will happen depending on what is w
 * Writing 3: power cycle the asic for `power cycle delay` (register 19 value) number of clock cycles
 * Writing 4: Reset the running/live clocks
 * Writing 5: Reset the event counter
-* Writing 6 (or anything else): shouldn't do anything
+* Writing 6: Force trigger the asic. *TO BE IMPLEMENTED*
+* Writing 7 (or anything else): shouldn't do anything
