@@ -188,3 +188,22 @@ You may also need to specify a gateway or broadcast? I will update once I can se
 
 # Notes on compiling specific software for petalinux
 * [[ Compiling ZMQ draft | compiling-zmq-draft ]]
+
+# Updating FPGA firmware and SD Card
+Once the export_hardware stage of make has completed, the binary can be updated without re-running petalinux-build.
+The BOOT.BIN and image.ub files on /dev/mmcblk0p1 need to be re-generated and copied over.
+After the export_hardware stage of make:
+source <petalinux install dir>\settings.sh
+From the ComPair-tracker-FPGA/src/petalinux/si-layer/ directory:
+
+execute ./import_hardware && petalinux-build -c u-boot && ./package_peta
+This will re-create the ComPair-tracker-FPGA/src/petalinux/si-layer/images/linux/BOOT.BIN and ComPair-tracker-FPGA/src/petalinux/si-layer/images/linux/image.ub files needed.
+
+For the scp and ssh steps, it is nice to have the ssh keys set up on the target's authorized_users list.
+To Move the files over to the running system, assuming the sdcard has been correctly mounted on the zynq, run:
+./scp_uboot
+
+To Reboot the target, run echo reboot | ssh root@10.10.0.11
+
+The single command to do all of this is:
+./import_hardware && petalinux-build -c u-boot && ./package_peta && ./scp_uboot && echo reboot | ssh root@10.10.0.11
