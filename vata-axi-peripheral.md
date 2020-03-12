@@ -29,5 +29,5 @@ Upon writing to the 0th register, some action will happen depending on what is w
 * Writing 3: power cycle the asic for `power cycle delay` (register 19 value) number of clock cycles
 * Writing 4: Reset the running/live clocks *CURRENTLY BEING DISABLED*
 * Writing 4: Reset the event counter
-* Writing 5: Force trigger the asic. *TO BE IMPLEMENTED*
+* Writing 5: Force trigger the asic.
 * Writing >=6 (or anything else): shouldn't do anything
