@@ -1,4 +1,4 @@
-# Organization of the zynq's `$HOME` directory
+## Organization of the zynq's `$HOME` directory
 
 ```
 /root/home/
