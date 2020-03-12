@@ -27,7 +27,7 @@ Upon writing to the 0th register, some action will happen depending on what is w
 * Writing 1: read out the current ASIC configuation register, save to AXI reg's 32-48
 * Writing 2: Trigger internal calibration pulse.
 * Writing 3: power cycle the asic for `power cycle delay` (register 19 value) number of clock cycles
-* Writing 4: Reset the running/live clocks
-* Writing 5: Reset the event counter
-* Writing 6: Force trigger the asic. *TO BE IMPLEMENTED*
-* Writing 7 (or anything else): shouldn't do anything
+* Writing 4: Reset the running/live clocks *CURRENTLY BEING DISABLED*
+* Writing 4: Reset the event counter
+* Writing 5: Force trigger the asic. *TO BE IMPLEMENTED*
+* Writing >=6 (or anything else): shouldn't do anything
