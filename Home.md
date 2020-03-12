@@ -7,3 +7,4 @@ Welcome to the ComPair-tracker-FPGA wiki!
 * [[ Data Packet Format | si-data-packet-format ]]
 * [[ AXI Calibration DAC IP | axi-cal-dac-ip ]]
 * [[ Silicon Layer Command/Control Tools | silayer-ctrl-tools ]]
+* [[ $HOME directory layout ]]
