@@ -14,6 +14,7 @@
       |- silayer_server
    |- include/ : our own headers and xilinx-built headers
       |- bsp/ : location of headers from bsp
+      |- vata_constants.hpp
       |- *ctrl.hpp
    |- lib/
       |- libsictrl.a
