@@ -19,4 +19,5 @@
    |- lib/
       |- libsictrl.a
    |- etc/ : configuration files stored here, obviously
+|- scripts/ : helpful scripts that we write go here
 ```
