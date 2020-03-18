@@ -23,4 +23,9 @@ If changes need to be made to our main IP, and you do "Edit in IP Packager", you
 set_param board.repoPaths $PROJECT_BASE/board_files/
 ```
 
+## Installing cable drivers
+I've had to do this a couple of times now, and this page is sort of relevant. 
+```bash
+sudo Vivado/2018.3/data/xicom/cable_drivers/lin64/install_script/install_drivers/install_drivers
+```
  
