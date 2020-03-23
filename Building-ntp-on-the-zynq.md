@@ -3,7 +3,19 @@
 *THIS EXPERIMENT FAILED!!!! Just suck it up and build ntp on the zynq. :(*
 
 ## 0. Building on the zynq:
-scp the ntp source to the zynq. From the ntp source directory, run `./bootstrap`, then `./configure`, them `make && make install`
+scp the ntp source to the zynq. From the ntp source directory, run `./bootstrap`, then `./configure`.
+Then, edit `Makefile.am` so that it does not use lynx to download anything (replace with `touch` to generate empty file).
+
+them `make && make install`
+
+### Running ntp
+First, you have to get the time close to the real time using things like the following:
+```bash
+date --set 21:05:00
+date --set 2020-03-23
+```
+
+
 
 But, you can follow along and see if you can get things working. I think things breakdown in that the ntp build process requires running a boostrap script to build some files
 
