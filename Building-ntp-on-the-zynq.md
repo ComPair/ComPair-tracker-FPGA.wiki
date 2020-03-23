@@ -41,3 +41,17 @@ Do whatever you need to do to get ntpd running on your computer, the one that th
 ## 8. Run ntpd on the zynq
 Simply run `ntpd`. You can check /var/log/messages to see that things are running, or run `ntpq -p` to see that you actually are connected, and what the current offset is.
 
+## 9. Setting up the init script
+This step will enable ntpd to be run automatically on startup.
+First, copy the init script over:
+```bash
+scp ComPair-tracker-FPGA/src/petalinux/users/lucas/etc/init.d/ntp root@silayer:/etc/init.d
+```
+Then, ssh to the zynq and make symbolic links in rc[2345].d directories.
+For example, run the following:
+```bash
+for level in $(seq 2 5); do
+    ln -s /etc/init.d/ntp /etc/rc${level}.d/S99ntp
+done
+```
+
