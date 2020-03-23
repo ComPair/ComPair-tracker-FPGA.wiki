@@ -2,6 +2,9 @@
 
 *THIS EXPERIMENT FAILED!!!! Just suck it up and build ntp on the zynq. :(*
 
+## 0. Building on the zynq:
+scp the ntp source to the zynq. From the ntp source directory, run `./bootstrap`, then `./configure`, them `make && make install`
+
 But, you can follow along and see if you can get things working. I think things breakdown in that the ntp build process requires running a boostrap script to build some files
 
 ## 1. Create the NTP user application
