@@ -2,7 +2,7 @@
 
 Here are some notes on hacking ntp to get built as a user application through petalinux:
 
-1) Create the NTP user application
+1. Create the NTP user application
 From the petalinux project root, run:
 ```bash
 petalinux-create -t apps --template autoconf --name ntp
@@ -17,14 +17,14 @@ Then, without changing directory, clone the real ntp code:
 git clone https://github.com/ntp-project/ntp.git
 ```
 
-2) Activate the ntp user application
+2. Activate the ntp user application
 From the petalinux project root, run
 ```bash
 petalinux-config -c rootfs
 ```
 And select the ntp user application
 
-3) Cross-compile and debug
+3. Cross-compile and debug
 I have no idea what's going on here, but run the following:
 ```bash
 petalinux-build -c ntp -x compile
