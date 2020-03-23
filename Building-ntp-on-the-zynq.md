@@ -1,4 +1,4 @@
-# Building NTP on petalinux
+# Building NTP on the zynq
 
 ## 1. Get the NTP source on the zynq:
 ```bash
