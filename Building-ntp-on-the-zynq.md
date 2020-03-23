@@ -31,9 +31,18 @@ petalinux-build -c ntp -x compile
 ```
 And you will get a bunch of errors.
 
+### Edit m4 source
 Go into the build source at:
 `build/tmp/work/x86_64-linux/m4-native/1.4.18-r0/m4-1.4.18/lib`
 And start editing files 
-[according to what is shown here](https://github.com/coreutils/gnulib/commit/4af4a4a71827c0bc5e0ec67af23edef4f15cee8e#diff-5bcce8ce55246264586c4aed2a45ff89)
+
+Rough notes on what was done:
+* find replace instances of `_IO_ftrylockfile` with `_IO_EOF_SEEN`
+* Add `#define _IO_IN_BACKUP 0x100` to freadahead.c
+
+### Edit bison fource
+Go into the build source at:
+`build/tmp/work/x86_64-linux/bison-native/3.0.4-r0/bison-3.0.4/lib`
+* find replace instances of `IO_ftrylockfile` with `_IO_EOF_SEEN`
 
 *Next time I do this, I will actually put what I did instead of this vague instruction!*
