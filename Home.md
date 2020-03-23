@@ -9,3 +9,4 @@ Welcome to the ComPair-tracker-FPGA wiki!
 * [[ Data Packet Format | si-data-packet-format ]]
 * [[ Silicon Layer Command/Control Tools | silayer-ctrl-tools ]]
 * [[ $HOME directory layout ]]
+* [[ Building ntp on the zynq ]]
