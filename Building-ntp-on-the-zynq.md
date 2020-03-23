@@ -1,6 +1,8 @@
 # Building NTP with petalinux
 
-Here are some notes on hacking ntp to get built as a user application through petalinux:
+*THIS EXPERIMENT FAILED!!!! Just suck it up and build ntp on the zynq. :(*
+
+But, you can follow along and see if you can get things working. I think things breakdown in that the ntp build process requires running a boostrap script to build some files
 
 ## 1. Create the NTP user application
 From the petalinux project root, run:
@@ -46,3 +48,11 @@ Go into the build source at:
 * find replace instances of `IO_ftrylockfile` with `_IO_EOF_SEEN`
 
 *Next time I do this, I will actually put what I did instead of this vague instruction!*
+
+
+# Building *on* the zynq
+If the above is too involved, you can also build ntp on the zynq, which is slower compile-wise, but might be more do-able:
+
+1. scp the ntp source to the zynq
+2. Go into the ntp source directory, and run `./bootstrap`
+3. Run the 
