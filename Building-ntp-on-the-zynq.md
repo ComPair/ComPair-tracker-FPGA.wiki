@@ -1,74 +1,43 @@
-# Building NTP with petalinux
+# Building NTP on petalinux
 
-*THIS EXPERIMENT FAILED!!!! Just suck it up and build ntp on the zynq. :(*
+## 1. Get the NTP source on the zynq:
+```bash
+git clone https://github.com/ntp-project/ntp.git
+scp -r ntp root@silayer:~/local/src
+```
 
-## 0. Building on the zynq:
-scp the ntp source to the zynq. From the ntp source directory, run `./bootstrap`, then `./configure`.
-Then, edit `Makefile.am` so that it does not use lynx to download anything (replace with `touch` to generate empty file).
+## 2. Run build scripts
+ssh to silayer, cd into the ntp source directory, then run:
+```bash
+./bootstrap
+./configure
+```
 
-them `make && make install`
+## 3. Remove lynx command
+In `Makefile.am`, look for the recipe that uses the lynx command. Replace the command to use `touch` to create the file that lynx would have downloaded
 
-### Running ntp
-First, you have to get the time close to the real time using things like the following:
+## 4. make && make install
+To be clear:
+```bash
+make && make install
+```
+
+## 5. scp the ntp.conf file over
+```bash
+scp ComPair-tracker-FPGA/src/petalinux/users/lucas/etc/ntp.conf root@silayer:/etc/
+```
+Now, ssh to silayer, and edit `/etc/ntp.conf` to use your control computer's IP (edit line 20)
+
+## 6. Get the date close
+You have to get the time close to the real time using things like the following before running `ntpd`
 ```bash
 date --set 21:05:00
 date --set 2020-03-23
 ```
 
-Then, you can start ntpd
+## 7. Run ntpd on the gse/daq computer
+Do whatever you need to do to get ntpd running on your computer, the one that the zynq will connect to
 
+## 8. Run ntpd on the zynq
+Simply run `ntpd`. You can check /var/log/messages to see that things are running, or run `ntpq -p` to see that you actually are connected, and what the current offset is.
 
-But, you can follow along and see if you can get things working. I think things breakdown in that the ntp build process requires running a boostrap script to build some files
-
-## 1. Create the NTP user application
-From the petalinux project root, run:
-```bash
-petalinux-create -t apps --template autoconf --name ntp
-```
-Now, cd into the ntp user application file path:
-```bash
-cd $PROJECT_ROOT/project-spec/meta-user/recipes-apps/ntp/files
-```
-And remove the automatically created `ntp` directory.
-Then, without changing directory, clone the real ntp code:
-```bash
-git clone https://github.com/ntp-project/ntp.git
-```
-
-## 2. Activate the ntp user application
-From the petalinux project root, run
-```bash
-petalinux-config -c rootfs
-```
-And select the ntp user application
-
-## 3. Cross-compile and debug
-I have no idea what's going on here, but run the following:
-```bash
-petalinux-build -c ntp -x compile
-```
-And you will get a bunch of errors.
-
-### Edit m4 source
-Go into the build source at:
-`build/tmp/work/x86_64-linux/m4-native/1.4.18-r0/m4-1.4.18/lib`
-And start editing files 
-
-Rough notes on what was done:
-* find replace instances of `_IO_ftrylockfile` with `_IO_EOF_SEEN`
-* Add `#define _IO_IN_BACKUP 0x100` to freadahead.c
-
-### Edit bison fource
-Go into the build source at:
-`build/tmp/work/x86_64-linux/bison-native/3.0.4-r0/bison-3.0.4/lib`
-* find replace instances of `IO_ftrylockfile` with `_IO_EOF_SEEN`
-
-*Next time I do this, I will actually put what I did instead of this vague instruction!*
-
-
-# Building *on* the zynq
-If the above is too involved, you can also build ntp on the zynq, which is slower compile-wise, but might be more do-able:
-
-1. scp the ntp source to the zynq
-2. Go into the ntp source directory, and run `./bootstrap`
-3. Run the 
