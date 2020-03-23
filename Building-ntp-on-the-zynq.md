@@ -15,6 +15,7 @@ date --set 21:05:00
 date --set 2020-03-23
 ```
 
+Then, you can start ntpd
 
 
 But, you can follow along and see if you can get things working. I think things breakdown in that the ntp build process requires running a boostrap script to build some files
