@@ -3,22 +3,19 @@
 This page describes the data packet format for the data emitted by each silicon layer
 
 ## Current format:
-|number of bytes | content|
-|----------------|--------|
-| 2 | packet size |
-| 1 | header size |
-| 2 | packet flags |
-| 8 | real-time counter |
-| 8 | live-time counter |
-| 2 | event type |
-| 4 | event counter |
+|number of bytes | content| comment |
+|----------------|--------|---------|
+| 2 | packet size | Total size of packet, including this field |
+| 1 | header size | |
+| 2 | packet flags | 0 => normal. Otherwise, timeout |
+| 8 | packet time | nanoseconds since epoch |
 | 1 | number of asics | |
-| 2 | asic(0) number of bytes |
-| ... | ... |
-| 2 | asic(N-1) number of bytes |
-| asic(0) number of bytes | asic(0) data|
-| ... | ...|
-| asic(N-1) number of bytes | asic(N-1) data|
+| 2 | asic(0) number of bytes | |
+| ... | ... | |
+| 2 | asic(N-1) number of bytes | |
+| asic(0) number of bytes | asic(0) data| |
+| ... | ...| |
+| asic(N-1) number of bytes | asic(N-1) data| |
 
 ## Asic Data:
 Currently we put some PL-generated info at the head of each asic data packet, followed by
