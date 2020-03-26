@@ -33,18 +33,9 @@ The below table is aspirational, and currently being worked on
 | 2 | triggering asic | 16-bits, hot for each asic that produced a trigger |
 | 48 | asic data | This is the raw data produced by the asic |
 
-## Target format:
+## Coming updates:
 ### Event-wide data
-#### PL-generated data
-* Global timer (64 bits). Free-running clock counter
-* Lifetime counter (64 bits). Clock counter. Increments while in `IDLE` state
-* Event type (16 bits)
-* Event counter (32 bits). 
-#### PS-generated data
-* System time (64 bits)
+* Would like to include system time from when the data packet was read out of the FIFO
+* Move "live-time" counter out of packet header, as each asic will have a different live-time
 
-### Asic data:
-* Event ID (32 bits)
-* Hold time (16 bits)
-* Asic raw data (384 bits)
 
