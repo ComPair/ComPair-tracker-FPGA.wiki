@@ -30,13 +30,8 @@ The below table is aspirational, and currently being worked on
 | 8 | live time | Running live-time counter for the VATA |
 | 48 | asic data | This is the raw data produced by the asic |
 
-* Data fields being added soon at end of asic "header" section:
-event_type: 2 bytes
-triggering asic: 2 bytes
-
-## Coming updates:
-### Event-wide data
-* Would like to include system time from when the data packet was read out of the FIFO
-* Move "live-time" counter out of packet header, as each asic will have a different live-time
+### Data fields being added soon at end of asic "header" section:
+* event_type: 2 bytes
+* triggering asic: 2 bytes
 
 
