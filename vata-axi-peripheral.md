@@ -11,10 +11,10 @@ How the AXI registers are allocated:
 * register 18: hold time (lowest 16 bits). True value in seconds is `set value * 10 ns`. Set at any point to change hold time delay.
 * register 19: power cycle delay
 * register 20: trigger ack timeout
-* register 21: trigger ena mask. Currently just the 3 least significant digits:
-    * Bit 0: fast-or trigger enable
-    * Bit 1: trigger-ack trigger enable
-    * Bit 2: local fast-or trigger enable
+* register 21: trigger ena mask:
+    * Bit 0-15: Trigger from local hits on VATA 0-15. 
+    * Bit 16: Trigger from TM's fast-or
+    * Bit 17: Trigger from TM's trigger-ack
 ### Read registers
 * register 31-47: read-only, configuration register output from ASIC
 * register 48-49: running counter out
