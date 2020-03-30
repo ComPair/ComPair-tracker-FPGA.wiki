@@ -12,9 +12,9 @@ How the AXI registers are allocated:
 * register 19: power cycle delay
 * register 20: trigger ack timeout
 * register 21: trigger ena mask:
-    * Bit 0-15: Trigger from local hits on VATA 0-15. 
-    * Bit 16: Trigger from TM's fast-or
-    * Bit 17: Trigger from TM's trigger-ack
+    * Bit 0-11: Trigger from local hits on VATA 0-15. 
+    * Bit 12: Trigger from TM's fast-or
+    * Bit 13: Trigger from TM's trigger-ack
 ### Read registers
 * register 31-47: read-only, configuration register output from ASIC
 * register 48-49: running counter out
