@@ -7,7 +7,7 @@ This page describes the data packet format for the data emitted by each silicon 
 |----------------|--------|---------|
 | 2 | packet size | Total size of packet, including this field |
 | 1 | header size | |
-| 2 | packet flags | 0 => normal. 1 => timeout occurred when reading FIFO's |
+| 2 | packet flags | lowest 12 bits: whether asic data timed-out |
 | 8 | packet time | nanoseconds since epoch |
 | 1 | number of asics | |
 | 2 | asic(0) number of bytes | |
