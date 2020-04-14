@@ -6,8 +6,8 @@ This is an IP core that sends out signals synchronously to all VATA ASIC IP inst
 * Global counter
 * Global counter reset
 * Force trigger
-* Concatenated hit data from each VATA *TO BE IMPLEMENTED*
-* Sends out signals to TM *TO BE IMPLEMENTED*
+* Concatenated hit data from each VATA.
+* Sends out signals to TM
 
 ## AXI register allocation
 * Reg0: Write. control register
