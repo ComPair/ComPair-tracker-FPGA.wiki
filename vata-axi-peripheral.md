@@ -1,7 +1,7 @@
 # Notes on the VATA AXI peripheral
 
 ## AXI registers
-The peripheral is setup with 64 x 32 bit wide registers. The first 32 registers are primarily registers that are written to. The second 32 are registers to read out, containing information from the PL. "Write" registers can of course be read, however writing data to the "wead" registers is meaningless and does nothing.
+The peripheral is setup with 64 x 32 bit wide registers. The first 32 registers are primarily registers that are written to. The second 32 are registers to read out, containing information from the PL. "Write" registers can of course be read, however writing data to the "read" registers is meaningless and does nothing.
  
 How the AXI registers are allocated:
 
