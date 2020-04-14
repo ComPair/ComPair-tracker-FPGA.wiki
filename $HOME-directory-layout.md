@@ -10,6 +10,7 @@
    |- bin/ : our custom executable's
       |- calctrl
       |- dacctrl
+      |- syncctrl
       |- vatactrl
       |- silayer_server
    |- include/ : our own headers and xilinx-built headers
