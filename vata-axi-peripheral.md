@@ -8,7 +8,7 @@ How the AXI registers are allocated:
 ### Write registers
 * register 0: control register
 * register 1 - 17 : configuration register to send to ASIC
-* register 18: hold time (lowest 16 bits). True value in seconds is `set value * 10 ns`. Set at any point to change hold time delay.
+* register 18: hold time (lowest 16 bits). True value in seconds is `value * 10 ns`. Set at any point to change hold time delay.
 * register 19: power cycle delay
 * register 20: trigger ack timeout
 * register 21: trigger ena mask:
