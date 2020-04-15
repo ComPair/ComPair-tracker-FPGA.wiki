@@ -1,4 +1,3 @@
-Welcome to the ComPair-tracker-FPGA wiki!
 
 ## IP Core documentation
 * [[VATA 460.3 axi peripheral|vata-axi-peripheral]]
