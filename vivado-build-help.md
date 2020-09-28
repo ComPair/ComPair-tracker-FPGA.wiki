@@ -6,7 +6,7 @@ This is a place to place useful notes for how to build our Vivado project. Hopef
 
 ### Use the Makefile:
 ```
-make save_trenz_design
+make save_bd
 ```
 
 ### Using Vivado:
