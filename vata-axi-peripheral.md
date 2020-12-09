@@ -29,7 +29,8 @@ Upon writing to the 0th register, some action will happen depending on what is w
 * Writing 2: Trigger internal calibration pulse.
 * Writing 3: power cycle the asic for `power cycle delay` (register 19 value) number of clock cycles
 * Writing 4: Reset the event counter
-* Writing >=5: shouldn't do anything
+* Writing 5: Force the VATA FSM to transition to IDLE
+* Writing >5: shouldn't do anything
 
 ## Triggering Conditions
 The VATA state machine starts going through its data conversion and readout states once a triggering condition is satisfied. A "triggering condition" is a combination of a trigger input, and trigger enable, both of which have to be high to kick the FSM out of IDLE to start acquisition. Any trigger condition being true starts acquisition.
