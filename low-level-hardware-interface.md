@@ -2,8 +2,9 @@
 
 ## EEPROM
 The EEPROM devices can be accessed as if they are files. The DBE EEPROM can be accessed after booting, but the AFE EEPROMs must have their drivers loaded once the AFE has been powered up, using the code
-`echo -n "spi1.2" > /sys/bus/spi/drivers/at25/bind
-echo -n "spi2.2" > /sys/bus/spi/drivers/at25/bind`
+
+`echo -n "spi1.2" > /sys/bus/spi/drivers/at25/bind`
+`echo -n "spi2.2" > /sys/bus/spi/drivers/at25/bind`
 
 The `~/scripts/afe_enable.sh` script automatically re-loads these after turning on the front end boards.
 
