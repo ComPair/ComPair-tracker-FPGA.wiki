@@ -9,12 +9,12 @@ Building can be done by running `make ctrl` while in the ComPair-tracker-FPGA/sr
 ```
 Usage: syncctrl [OPTIONS]
   OPTIONS:
-    --counter-reset  : Reset the global counter.
-    --get-counter    : Print the current counter value to stdout.
-    --force-trigger  : Force trigger all ASIC's simultaneously.
-    --get-global-ena : Print '1' if the global_ena is on, otherwise '0'                     
-    --global-ena-on  : Turn the global_ena on.                                                 
-    --global-ena-off : Turn the global_ena off.
+    --counter-reset         : Reset the global counter.
+    --get-counter           : Print the current counter value to stdout.
+    --force-trigger         : Force trigger all ASIC's simultaneously.
+    --get-global-hit-enable : Print '1' if the global_ena is on, otherwise '0'                     
+    --global-hit-enable     : Turn the global_hit_ena on.                                                 
+    --global-hit-disable    : Turn the global_hit_ena off.
 ```
 
 
