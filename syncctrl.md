@@ -15,6 +15,9 @@ Usage: syncctrl [OPTIONS]
     --get-global-hit-enable : Print '1' if the global_ena is on, otherwise '0'                     
     --global-hit-enable     : Turn the global_hit_ena on.                                                 
     --global-hit-disable    : Turn the global_hit_ena off.
+    --asic-hit-enable N     : Enable hits from asic `N`.
+    --asic-hit-disable N    : Disable hits from asic `N`.
+    --asic-hit-disable-mask : Print the current asic hit disable bitmask. Asic 0's bit is last/right-most.
 ```
 
 
