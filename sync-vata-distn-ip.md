@@ -12,7 +12,7 @@ This is an IP core that sends out signals synchronously to all VATA ASIC IP inst
 ## AXI register allocation
 * Reg0: Write. control register
 * Reg1-Reg2: Read. Global counter value
-* Reg3: Write. Global enable (read from least significant bit)
+* Reg3(11 downto 0): Write. Bitwise mask to disable a given asic's hits. Every '1' bit suppresses an asic from both generating hits and from contributing to the `FEE_busy` signal.
 
 ## Control register actions
 Writing the following to reg0 will do the following:
