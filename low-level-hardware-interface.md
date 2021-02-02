@@ -14,10 +14,15 @@ The `~/scripts/afe_enable.sh` script automatically re-loads these after turning 
 
 ### EEPROM detailslocations:
 * DBE EEPROM
- * `/sys/bus/i2c/devices/0-0050/eeprom`
- * Size = 256 Bytes
- * Size = M24C02-FDW6TP
-* AFE Side A EEPROM `/sys/bus/spi/devices/spi1.2/eeprom`
+  * Location = `/sys/bus/i2c/devices/0-0050/eeprom`
+  * Size = 256 Bytes
+  * Part = M24C02-FDW6TP
+  * Bus = IIC0 , Address x50
+* AFE Side A EEPROM
+  * Location = `/sys/bus/spi/devices/spi1.2/eeprom`
+  * Size = 125k Bytes
+  * Part = M95M01-RDW6TP
+  * Bus = SPI 1.2
 * AFE Side B EEPROM `/sys/bus/spi/devices/spi1.2/eeprom`
 
 ### Writing to EEPROM:
