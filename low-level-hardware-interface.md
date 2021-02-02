@@ -3,6 +3,7 @@
 
 
 ## EEPROM
+
 The EEPROM devices can be accessed as if they are files. The DBE EEPROM can be accessed after booting, but the AFE EEPROMs must have their drivers loaded once the AFE has been powered up, using the code
 
 `echo -n "spi1.2" > /sys/bus/spi/drivers/at25/bind`
@@ -11,8 +12,11 @@ The EEPROM devices can be accessed as if they are files. The DBE EEPROM can be a
 
 The `~/scripts/afe_enable.sh` script automatically re-loads these after turning on the front end boards.
 
-### EEPROM file locations:
-* DBE EEPROM `/sys/bus/i2c/devices/0-0050/eeprom`
+### EEPROM detailslocations:
+* DBE EEPROM
+ * `/sys/bus/i2c/devices/0-0050/eeprom`
+ * Size = 256 Bytes
+ * Size = M24C02-FDW6TP
 * AFE Side A EEPROM `/sys/bus/spi/devices/spi1.2/eeprom`
 * AFE Side B EEPROM `/sys/bus/spi/devices/spi1.2/eeprom`
 
