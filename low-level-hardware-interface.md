@@ -19,12 +19,16 @@ The `~/scripts/afe_enable.sh` script automatically re-loads these after turning 
 ### Writing to EEPROM:
 Note: If data is too large, will write up to size of memory and then report error on stderr
 `cp ~/eeprom.bin /sys/bus/i2c/devices/0-0050/eeprom`
+
 or
+
 `echo "Some Test Data" > /sys/bus/i2c/devices/0-0050/eeprom`
 
 ### Reading from EEPROM:
 `cp /sys/bus/i2c/devices/0-0050/eeprom ~/eeprom.bin`
+
 or
+
 `hexdump /sys/bus/i2c/devices/0-0050/eeprom -Cv`
 
 
