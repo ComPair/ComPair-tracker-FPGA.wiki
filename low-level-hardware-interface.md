@@ -1,6 +1,8 @@
 # Low Level Hardware Interface Documentation
 ## ADCs
-
+Each FEE has two ADCs. 
+FEE Side A ADC1
+`/sys/bus/spi/devices/spi1.0/iio\:device0/in_voltage0_raw`
 
 ## EEPROM
 
@@ -18,12 +20,12 @@ The `~/scripts/afe_enable.sh` script automatically re-loads these after turning 
   * Size = 256 Bytes
   * Part = M24C02-FDW6TP
   * Bus = IIC0 , Address x50
-* AFE Side A EEPROM
+* FEE Side A EEPROM
   * Location = `/sys/bus/spi/devices/spi1.2/eeprom`
   * Size = 125k Bytes
   * Part = M95M01-RDW6TP
   * Bus = SPI 1.2
-* AFE Side B EEPROM `/sys/bus/spi/devices/spi1.2/eeprom`
+* FEE Side B EEPROM `/sys/bus/spi/devices/spi1.2/eeprom`
 
 ### Writing to EEPROM:
 Note: If data is too large, will write up to size of memory and then report error on stderr
