@@ -3,8 +3,11 @@
 Each FEE has two ADCs. ADC1 monitors voltages and currents of the FEE. ADC2 monitors temperatures as well as the bias voltage and current. Reading from the following file locations, where ${ch} is 0 through 7, updates and returns the adc value on that channel.
 
 Side A, ADC1 `/sys/bus/spi/devices/spi1.0/iio\:device0/in_voltage${ch}_raw`
+
 Side A, ADC2 `/sys/bus/spi/devices/spi1.1/iio\:device1/in_voltage${ch}_raw`
+
 Side B, ADC1 `/sys/bus/spi/devices/spi2.0/iio\:device2/in_voltage${ch}_raw`
+
 Side B, ADC2 `/sys/bus/spi/devices/spi2.1/iio\:device3/in_voltage${ch}_raw`
 
 
