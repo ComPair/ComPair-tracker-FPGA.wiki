@@ -1,8 +1,21 @@
 # Low Level Hardware Interface Documentation
 ## ADCs
-Each FEE has two ADCs. 
-FEE Side A ADC1
-`/sys/bus/spi/devices/spi1.0/iio\:device0/in_voltage0_raw`
+Each FEE has two ADCs. ADC1 monitors voltages and currents of the FEE. ADC2 monitors temperatures as well as the bias voltage and current.
+
+*FEE Side A ADC1
+  * /sys/bus/spi/devices/spi1.0/iio\:device0/in_voltage0_raw
+  * /sys/bus/spi/devices/spi1.0/iio\:device0/in_voltage1_raw
+  * /sys/bus/spi/devices/spi1.0/iio\:device0/in_voltage2_raw
+  * /sys/bus/spi/devices/spi1.0/iio\:device0/in_voltage3_raw
+  * /sys/bus/spi/devices/spi1.0/iio\:device0/in_voltage4_raw
+  * /sys/bus/spi/devices/spi1.0/iio\:device0/in_voltage5_raw
+  * /sys/bus/spi/devices/spi1.0/iio\:device0/in_voltage6_raw
+  * /sys/bus/spi/devices/spi1.0/iio\:device0/in_voltage7_raw
+
+FEE Side B ADC1
+
+
+
 
 ## EEPROM
 
