@@ -1,5 +1,5 @@
 # Supervisord on the Zynq
-We are going to use [supervisord](http://supervisord.org/) to manage long-running processes. This will be a tutorial on installation, configuration, and usage.
+We are going to use [supervisord](http://supervisord.org/) to manage long-running processes. This is a simple tutorial on installation, configuration, and usage.
 
 Currently, only `silayer_server` is supervised. This means that the server will come up when the zynq is powered on, and if any errors happen that kill the server process, supervisord will automatically restart the server.
 
