@@ -9,5 +9,6 @@ make supervisord
 This command will end with "==== Supervisord install complete ====" printed.
 
 ## Configuration
+The install process should setup a configuration to run the `silayer_server` persistently. The configuration file is found on the zynq at `/etc/supervisor/supervisord.conf`. 
 
 ## Usage
