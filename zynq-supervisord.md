@@ -2,6 +2,11 @@
 We are going to use the supervisord tool to manage long-running processes. This will be a tutorial on installation, configuration, and usage.
 
 ## Install
+Once you have this repo cloned, change into the `src/petalinux/apps` directory, and run:
+```
+make supervisord
+```
+This command will end with "==== Supervisord install complete ====" printed.
 
 ## Configuration
 
