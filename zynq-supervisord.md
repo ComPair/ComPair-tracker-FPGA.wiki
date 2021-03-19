@@ -9,6 +9,6 @@ make supervisord
 This command will end with "==== Supervisord install complete ====" printed.
 
 ## Configuration
-The install process should setup a configuration to run the `silayer_server` persistently. The configuration file is found on the zynq at `/etc/supervisor/supervisord.conf`. 
+The install process should setup a configuration to run the `silayer_server` persistently. The configuration file is found on the zynq at `/etc/supervisor/supervisord.conf`. The source for this config file within the repo is found at `src/petalinux/apps/build-scripts/resources/etc/supervisor/supervisord.conf`
 
 ## Usage
